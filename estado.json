@@ -1,0 +1,115 @@
+{
+ "actualizado": "2026-12-24T23:41:05.269Z",
+ "servicios": [
+  {
+   "id": "sitio",
+   "nombre": "Sitio web",
+   "detalle": "inec.education",
+   "vigilado": true,
+   "estado": "ok",
+   "dias": {
+    "2026-12-24": {
+     "revisiones": 1,
+     "fallas": 0
+    }
+   }
+  },
+  {
+   "id": "virtual",
+   "nombre": "INEC Virtual",
+   "detalle": "Cursos en línea",
+   "vigilado": true,
+   "estado": "ok",
+   "dias": {
+    "2026-12-24": {
+     "revisiones": 1,
+     "fallas": 0
+    }
+   }
+  },
+  {
+   "id": "notas",
+   "nombre": "Portal de notas",
+   "detalle": "Consulta de calificaciones",
+   "vigilado": true,
+   "estado": "ok",
+   "dias": {
+    "2026-12-24": {
+     "revisiones": 1,
+     "fallas": 0
+    }
+   }
+  },
+  {
+   "id": "encuestas",
+   "nombre": "Encuestas",
+   "detalle": "Encuestas institucionales",
+   "vigilado": true,
+   "estado": "ok",
+   "dias": {
+    "2026-12-24": {
+     "revisiones": 1,
+     "fallas": 0
+    }
+   }
+  },
+  {
+   "id": "inscripcion",
+   "nombre": "Pre-inscripción",
+   "detalle": "Formulario del sitio web",
+   "vigilado": true,
+   "estado": "ok",
+   "dias": {
+    "2026-12-24": {
+     "revisiones": 1,
+     "fallas": 0
+    }
+   }
+  },
+  {
+   "id": "pqrs",
+   "nombre": "PQRS",
+   "detalle": "Peticiones, quejas y reclamos",
+   "vigilado": true,
+   "estado": "ok",
+   "dias": {
+    "2026-12-24": {
+     "revisiones": 1,
+     "fallas": 0
+    }
+   }
+  },
+  {
+   "id": "chat",
+   "nombre": "Chat del sitio web",
+   "detalle": "Botón «Escríbenos»",
+   "vigilado": true,
+   "estado": "ok",
+   "dias": {
+    "2026-12-24": {
+     "revisiones": 1,
+     "fallas": 0
+    }
+   }
+  },
+  {
+   "id": "asistente",
+   "nombre": "Asistente virtual",
+   "detalle": "Respuestas automáticas por WhatsApp y chat",
+   "vigilado": false,
+   "estado": "parcial",
+   "dias": {}
+  }
+ ],
+ "bitacora": [
+  {
+   "id": "2026-12-24-asistente",
+   "servicio": "asistente",
+   "estado": "parcial",
+   "titulo": "El asistente virtual funciona parcialmente",
+   "texto": "Durante la mañana el asistente presentó fallas para responder. Ya volvió a responder, pero por ahora no envía brochures ni transfiere automáticamente a un asesor. Si necesitas un brochure, pídelo por el chat y nuestro equipo te lo enviará.",
+   "inicio": "2026-12-24T10:19:00-05:00",
+   "fin": null
+  }
+ ]
+}
