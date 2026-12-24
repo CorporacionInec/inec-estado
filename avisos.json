@@ -1,0 +1,11 @@
+[
+  {
+    "id": "2026-12-24-asistente",
+    "servicio": "asistente",
+    "estado": "parcial",
+    "titulo": "El asistente virtual funciona parcialmente",
+    "texto": "Durante la mañana el asistente presentó fallas para responder. Ya volvió a responder, pero por ahora no envía brochures ni transfiere automáticamente a un asesor. Si necesitas un brochure, pídelo por el chat y nuestro equipo te lo enviará.",
+    "inicio": "2026-12-24T10:19:00-05:00",
+    "fin": null
+  }
+]

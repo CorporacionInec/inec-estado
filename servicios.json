@@ -1,0 +1,15 @@
+{
+  "control": "https://www.google.com/generate_204",
+  "intentos": 3,
+  "pausaSegundos": 20,
+  "servicios": [
+    { "id": "sitio", "nombre": "Sitio web", "detalle": "inec.education", "url": "https://inec.education/" },
+    { "id": "virtual", "nombre": "INEC Virtual", "detalle": "Cursos en línea", "url": "https://cursos.inec.education/courses" },
+    { "id": "notas", "nombre": "Portal de notas", "detalle": "Consulta de calificaciones", "url": "http://190.84.10.99:2001/portal_notas/public/estudiantes/login" },
+    { "id": "encuestas", "nombre": "Encuestas", "detalle": "Encuestas institucionales", "url": "http://190.84.10.99:3001/limesurvey/" },
+    { "id": "inscripcion", "nombre": "Pre-inscripción", "detalle": "Formulario del sitio web", "url": "https://acumbamail.com/newform/subscribe/4UkluosdFN4dBPDBia8Pauc6uIO3vTfYMPjRnvgk9xamrK8C/65575/?iframe=1" },
+    { "id": "pqrs", "nombre": "PQRS", "detalle": "Peticiones, quejas y reclamos", "url": "https://institutoinec.com/pqrs/index.php" },
+    { "id": "chat", "nombre": "Chat del sitio web", "detalle": "Botón «Escríbenos»", "url": "https://api.anychat.one/widget/f7745167-77a0-3bf8-a12a-254098e15165" },
+    { "id": "asistente", "nombre": "Asistente virtual", "detalle": "Respuestas automáticas por WhatsApp y chat" }
+  ]
+}

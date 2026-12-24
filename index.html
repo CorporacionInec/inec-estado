@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Estado de los servicios | iNEC</title>
+<meta name="claude:search" content="Página de estado de los servicios en línea de iNEC. Muestra qué plataformas funcionan, cuáles tienen fallas, el historial de los últimos 30 días y una bitácora de incidentes.">
+<meta name="description" content="Consulta si las plataformas de iNEC están en línea y la bitácora de fallas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icono-navy.svg">
+<style>
+:root{color-scheme:light dark;--navy:#14376c;--orange:#ffa200;
+--bg:light-dark(#fff,#0b1f3f);--ink:light-dark(#242425,#f2f0e8);--mute:light-dark(#5a5b60,#b9c3d6);--line:light-dark(#dad9d0,#28477a);--title:light-dark(#14376c,#fff);
+--ok:light-dark(#1c7a4a,#5fd39a);--parcial:light-dark(#a35a00,#ffb93d);--caido:light-dark(#c22f2f,#ff8d85);--nada:light-dark(#dad9d0,#28477a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:0 auto;padding-inline:20px}
+header{background:var(--navy);color:#fff;padding-bottom:clamp(36px,6vw,64px)}
+header img{height:80px;margin-left:-16px;display:block}
+h1{font-size:17px;font-weight:500;margin:20px 0 8px;color:#d6deeb}
+#resumen{font-size:clamp(34px,6.4vw,60px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin:0 0 16px;max-width:18ch;text-wrap:balance}
+#hora{margin:0;color:#d6deeb}
+#viejo{background:var(--orange);color:var(--navy);padding:12px 0;font-weight:500}
+h2{font-size:clamp(25px,3.4vw,34px);letter-spacing:-.02em;color:var(--title);margin:48px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+#servicios li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+#servicios b{font-size:19px;color:var(--title)}
+.d,.t{color:var(--mute);font-size:15px}
+.e{font-weight:700;text-align:right}
+.e::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:currentColor;margin-right:8px}
+.ok{color:var(--ok)}.parcial{color:var(--parcial)}.caido{color:var(--caido)}.sin_novedad{color:var(--mute)}
+.b{grid-column:1/-1;display:flex;gap:3px;height:28px;margin-top:10px}
+.b i{flex:1;border-radius:2px;background:var(--nada)}.b i.ok{background:var(--ok)}.b i.parcial{background:var(--parcial)}.b i.caido{background:var(--caido)}
+.nota{color:var(--mute);font-size:15px;margin:12px 0 0}
+#bitacora li{padding:22px 0;border-bottom:1px solid var(--line)}
+#bitacora h3{margin:0 0 4px;font-size:19px;line-height:1.3;color:var(--title)}
+#bitacora p{margin:6px 0 0;max-width:68ch}
+footer{margin-top:64px;background:#242425;color:#c9c8c0;padding:28px 0;font-size:15px}
+footer a{color:var(--orange)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a href="https://inec.education"><img src="logo-blanco.svg" alt="iNEC, ir al sitio web"></a>
+  <h1>Estado de los servicios</h1>
+  <p id="resumen" role="status">Consultando…</p>
+  <p id="hora"></p>
+</div></header>
+<div id="viejo" hidden><div class="w">Hace más de dos horas que no recibimos una revisión nueva. Lo que ves aquí puede estar desactualizado.</div></div>
+<main class="w">
+  <h2>Servicios</h2>
+  <ul id="servicios"></ul>
+  <p class="nota">Cada barra es un día de los últimos 30; las grises son días sin datos. Revisamos los servicios automáticamente cada 15 minutos, aproximadamente. El asistente virtual no tiene revisión automática: su estado cambia cuando publicamos un aviso.</p>
+  <h2>Bitácora</h2>
+  <ul id="bitacora"></ul>
+</main>
+<footer><div class="w">¿Algo no te funciona y aquí aparece en línea? Escríbenos por <a href="https://wa.me/573207256194">WhatsApp</a>.</div></footer>
+<script>
+{
+const DATOS='https://raw.githubusercontent.com/CorporacionInec/inec-estado/datos/estado.json';
+const TEXTO={ok:'En línea',parcial:'Con fallas parciales',caido:'Fuera de servicio',sin_novedad:'Sin novedades'};
+const $=id=>document.getElementById(id);
+const el=(tag,clase,texto)=>{const e=document.createElement(tag);if(clase)e.className=clase;if(texto)e.textContent=texto;return e};
+const fecha=f=>new Date(f).toLocaleString('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+const dia=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota'}).format(d);
+const duracion=ms=>{const m=Math.max(1,Math.round(ms/6e4));if(m<60)return m+' min';const h=Math.floor(m/60);return h<48?h+' h '+(m%60?m%60+' min':''):Math.floor(h/24)+' días'};
+
+function barras(s){
+  const caja=el('div','b');let r=0,f=0;
+  for(let n=29;n>=0;n--){
+    const clave=dia(new Date(Date.now()-n*864e5)),d=s.dias[clave],i=el('i');
+    if(d&&d.revisiones){r+=d.revisiones;f+=d.fallas;i.className=!d.fallas?'ok':d.fallas/d.revisiones>.5?'caido':'parcial';i.title=clave+': '+(d.fallas?d.fallas+' de '+d.revisiones+' revisiones con falla':'sin fallas')}
+    caja.append(i);
+  }
+  caja.setAttribute('role','img');
+  caja.setAttribute('aria-label',r?'Últimos 30 días: respondió en '+(100*(r-f)/r).toLocaleString('es-CO',{maximumFractionDigits:1})+' % de las revisiones':'Sin datos todavía');
+  return caja;
+}
+function pintar(x){
+  const mal=x.servicios.filter(s=>s.estado==='caido'||s.estado==='parcial');
+  $('resumen').textContent=!mal.length?'Todo funciona con normalidad':mal.length===1?(mal[0].nombre+(mal[0].estado==='caido'?': fuera de servicio':': fallas parciales')):mal.length+' servicios presentan fallas';
+  $('hora').textContent='Última revisión: '+fecha(x.actualizado);
+  $('viejo').hidden=Date.now()-new Date(x.actualizado)<72e5;
+  $('servicios').replaceChildren(...x.servicios.map(s=>{
+    const li=el('li');li.append(el('b','',s.nombre),el('span','e '+s.estado,TEXTO[s.estado]),el('span','d',s.detalle));
+    if(s.vigilado)li.append(barras(s));return li}));
+  $('bitacora').replaceChildren(...(x.bitacora.length?x.bitacora.slice(0,30).map(b=>{
+    const li=el('li'),fin=b.fin&&new Date(b.fin);
+    li.append(el('h3','',b.titulo),el('div','t',fin?fecha(b.inicio)+' · Resuelto en '+duracion(fin-new Date(b.inicio)):'Desde el '+fecha(b.inicio)+' · Sigue abierto'),el('p','',b.texto));return li}):[el('li','','No se han registrado fallas.')]));
+}
+async function cargar(){
+  try{
+    const r=await fetch(DATOS+'?t='+Math.floor(Date.now()/3e5));if(!r.ok)throw 0;
+    pintar(await r.json());
+  }catch{if(!$('hora').textContent)$('resumen').textContent='No pudimos consultar el estado. Intenta de nuevo en unos minutos.'}
+}
+if(window.DEMO)pintar(window.DEMO);else{cargar();setInterval(cargar,3e5)}
+}
+</script>
+</body>
+</html>
