@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T07:36:07.180Z",
+ "actualizado": "2026-12-25T15:16:11.502Z",
  "servicios": [
   {
    "id": "sitio",
@@ -13,7 +13,7 @@
      "fallas": 0
     },
     "2026-12-25": {
-     "revisiones": 1,
+     "revisiones": 2,
      "fallas": 0
     }
    }
@@ -30,7 +30,7 @@
      "fallas": 0
     },
     "2026-12-25": {
-     "revisiones": 1,
+     "revisiones": 2,
      "fallas": 0
     }
    }
@@ -47,7 +47,7 @@
      "fallas": 0
     },
     "2026-12-25": {
-     "revisiones": 1,
+     "revisiones": 2,
      "fallas": 0
     }
    }
@@ -64,7 +64,7 @@
      "fallas": 0
     },
     "2026-12-25": {
-     "revisiones": 1,
+     "revisiones": 2,
      "fallas": 0
     }
    }
@@ -81,7 +81,7 @@
      "fallas": 0
     },
     "2026-12-25": {
-     "revisiones": 1,
+     "revisiones": 2,
      "fallas": 0
     }
    }
@@ -91,14 +91,14 @@
    "nombre": "PQRS",
    "detalle": "Peticiones, quejas y reclamos",
    "vigilado": true,
-   "estado": "caido",
+   "estado": "ok",
    "dias": {
     "2026-12-24": {
      "revisiones": 6,
      "fallas": 1
     },
     "2026-12-25": {
-     "revisiones": 1,
+     "revisiones": 2,
      "fallas": 1
     }
    }
@@ -115,7 +115,7 @@
      "fallas": 0
     },
     "2026-12-25": {
-     "revisiones": 1,
+     "revisiones": 2,
      "fallas": 0
     }
    }
@@ -135,10 +135,10 @@
    "servicio": "pqrs",
    "estado": "caido",
    "automatico": true,
-   "titulo": "PQRS: fuera de servicio",
-   "texto": "Detectamos que este servicio no está funcionando. Lo seguimos revisando y este aviso se cerrará solo cuando vuelva.",
+   "titulo": "PQRS: servicio restablecido",
+   "texto": "El servicio dejó de funcionar y ya se restableció.",
    "inicio": "2026-12-25T07:36:07.180Z",
-   "fin": null
+   "fin": "2026-12-25T15:16:11.502Z"
   },
   {
    "id": "2026-12-25T00:50:37.008Z-pqrs",
