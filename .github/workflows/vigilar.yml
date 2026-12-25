@@ -11,12 +11,10 @@ permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: vigilar
-
 jobs:
   vigilar:
     runs-on: ubuntu-latest
+    concurrency: vigilar
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -42,3 +40,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/vigilar.yml/enable"
+
+  # El horario de GitHub se retrasa o se omite, así que cada revisión programa la siguiente.
+  # La espera la pone el entorno "espera" (Settings > Environments > Wait timer: 15 minutos).
+  siguiente:
+    needs: vigilar
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: espera
+    concurrency:
+      group: siguiente
+      cancel-in-progress: true
+    steps:
+      - name: Lanzar la siguiente revisión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          inicio=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          minutos=$(( ($(date +%s) - $(date -d "$inicio" +%s)) / 60 ))
+          # Sin el temporizador, las revisiones se lanzarían sin pausa.
+          if [ "$minutos" -lt 12 ]; then
+            echo "::warning::Falta el Wait timer de 15 minutos en el entorno espera. No se lanza otra revisión."
+            exit 0
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/vigilar.yml/dispatches" -f ref=main
