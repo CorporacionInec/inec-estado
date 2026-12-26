@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T05:20:39.620Z",
+ "actualizado": "2026-12-26T05:37:14.410Z",
  "servicios": [
   {
    "id": "sitio",
@@ -17,7 +17,7 @@
      "fallas": 0
     },
     "2026-12-26": {
-     "revisiones": 2,
+     "revisiones": 3,
      "fallas": 0
     }
    }
@@ -38,7 +38,7 @@
      "fallas": 0
     },
     "2026-12-26": {
-     "revisiones": 2,
+     "revisiones": 3,
      "fallas": 0
     }
    }
@@ -48,7 +48,7 @@
    "nombre": "Portal de notas",
    "detalle": "Consulta de calificaciones",
    "vigilado": true,
-   "estado": "caido",
+   "estado": "ok",
    "dias": {
     "2026-12-24": {
      "revisiones": 6,
@@ -59,7 +59,7 @@
      "fallas": 0
     },
     "2026-12-26": {
-     "revisiones": 2,
+     "revisiones": 3,
      "fallas": 1
     }
    }
@@ -69,7 +69,7 @@
    "nombre": "Encuestas",
    "detalle": "Encuestas institucionales",
    "vigilado": true,
-   "estado": "caido",
+   "estado": "ok",
    "dias": {
     "2026-12-24": {
      "revisiones": 6,
@@ -80,7 +80,7 @@
      "fallas": 0
     },
     "2026-12-26": {
-     "revisiones": 2,
+     "revisiones": 3,
      "fallas": 1
     }
    }
@@ -101,7 +101,7 @@
      "fallas": 0
     },
     "2026-12-26": {
-     "revisiones": 2,
+     "revisiones": 3,
      "fallas": 0
     }
    }
@@ -122,7 +122,7 @@
      "fallas": 2
     },
     "2026-12-26": {
-     "revisiones": 2,
+     "revisiones": 3,
      "fallas": 0
     }
    }
@@ -143,7 +143,7 @@
      "fallas": 0
     },
     "2026-12-26": {
-     "revisiones": 2,
+     "revisiones": 3,
      "fallas": 0
     }
    }
@@ -163,20 +163,20 @@
    "servicio": "notas",
    "estado": "caido",
    "automatico": true,
-   "titulo": "Portal de notas: fuera de servicio",
-   "texto": "Detectamos que este servicio no está funcionando. Lo seguimos revisando y este aviso se cerrará solo cuando vuelva.",
+   "titulo": "Portal de notas: servicio restablecido",
+   "texto": "El servicio dejó de funcionar y ya se restableció.",
    "inicio": "2026-12-26T05:20:39.620Z",
-   "fin": null
+   "fin": "2026-12-26T05:37:14.410Z"
   },
   {
    "id": "2026-12-26T05:20:39.620Z-encuestas",
    "servicio": "encuestas",
    "estado": "caido",
    "automatico": true,
-   "titulo": "Encuestas: fuera de servicio",
-   "texto": "Detectamos que este servicio no está funcionando. Lo seguimos revisando y este aviso se cerrará solo cuando vuelva.",
+   "titulo": "Encuestas: servicio restablecido",
+   "texto": "El servicio dejó de funcionar y ya se restableció.",
    "inicio": "2026-12-26T05:20:39.620Z",
-   "fin": null
+   "fin": "2026-12-26T05:37:14.410Z"
   },
   {
    "id": "2026-12-26T04:48:35.215Z-pqrs",
