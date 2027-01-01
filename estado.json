@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T02:06:14.457Z",
+ "actualizado": "2027-01-01T02:21:32.079Z",
  "servicios": [
   {
    "id": "sitio",
@@ -37,7 +37,7 @@
      "fallas": 0
     },
     "2026-12-31": {
-     "revisiones": 84,
+     "revisiones": 85,
      "fallas": 0
     }
    }
@@ -78,7 +78,7 @@
      "fallas": 0
     },
     "2026-12-31": {
-     "revisiones": 84,
+     "revisiones": 85,
      "fallas": 0
     }
    }
@@ -119,7 +119,7 @@
      "fallas": 0
     },
     "2026-12-31": {
-     "revisiones": 84,
+     "revisiones": 85,
      "fallas": 0
     }
    }
@@ -160,7 +160,7 @@
      "fallas": 0
     },
     "2026-12-31": {
-     "revisiones": 84,
+     "revisiones": 85,
      "fallas": 0
     }
    }
@@ -201,7 +201,7 @@
      "fallas": 0
     },
     "2026-12-31": {
-     "revisiones": 84,
+     "revisiones": 85,
      "fallas": 0
     }
    }
@@ -242,7 +242,7 @@
      "fallas": 1
     },
     "2026-12-31": {
-     "revisiones": 84,
+     "revisiones": 85,
      "fallas": 2
     }
    }
@@ -283,7 +283,7 @@
      "fallas": 0
     },
     "2026-12-31": {
-     "revisiones": 84,
+     "revisiones": 85,
      "fallas": 0
     }
    }
