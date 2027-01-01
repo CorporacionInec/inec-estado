@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T17:40:31.724Z",
+ "actualizado": "2027-01-01T17:56:11.057Z",
  "servicios": [
   {
    "id": "sitio",
@@ -41,7 +41,7 @@
      "fallas": 0
     },
     "2027-01-01": {
-     "revisiones": 40,
+     "revisiones": 41,
      "fallas": 0
     }
    }
@@ -86,7 +86,7 @@
      "fallas": 0
     },
     "2027-01-01": {
-     "revisiones": 40,
+     "revisiones": 41,
      "fallas": 0
     }
    }
@@ -131,7 +131,7 @@
      "fallas": 0
     },
     "2027-01-01": {
-     "revisiones": 40,
+     "revisiones": 41,
      "fallas": 0
     }
    }
@@ -176,7 +176,7 @@
      "fallas": 0
     },
     "2027-01-01": {
-     "revisiones": 40,
+     "revisiones": 41,
      "fallas": 0
     }
    }
@@ -221,7 +221,7 @@
      "fallas": 0
     },
     "2027-01-01": {
-     "revisiones": 40,
+     "revisiones": 41,
      "fallas": 0
     }
    }
@@ -231,7 +231,7 @@
    "nombre": "PQRS",
    "detalle": "Peticiones, quejas y reclamos",
    "vigilado": true,
-   "estado": "ok",
+   "estado": "caido",
    "dias": {
     "2026-12-24": {
      "revisiones": 6,
@@ -266,8 +266,8 @@
      "fallas": 2
     },
     "2027-01-01": {
-     "revisiones": 40,
-     "fallas": 0
+     "revisiones": 41,
+     "fallas": 1
     }
    }
   },
@@ -311,7 +311,7 @@
      "fallas": 0
     },
     "2027-01-01": {
-     "revisiones": 40,
+     "revisiones": 41,
      "fallas": 0
     }
    }
@@ -326,6 +326,16 @@
   }
  ],
  "bitacora": [
+  {
+   "id": "2027-01-01T17:56:11.057Z-pqrs",
+   "servicio": "pqrs",
+   "estado": "caido",
+   "automatico": true,
+   "titulo": "PQRS: fuera de servicio",
+   "texto": "Detectamos que este servicio no está funcionando. Lo seguimos revisando y este aviso se cerrará solo cuando vuelva.",
+   "inicio": "2027-01-01T17:56:11.057Z",
+   "fin": null
+  },
   {
    "id": "2026-12-31T19:20:59.062Z-pqrs",
    "servicio": "pqrs",
